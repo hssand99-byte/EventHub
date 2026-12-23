@@ -1,0 +1,9 @@
+<h1>Connexion</h1>
+  <form [formGroup]="form" (ngSubmit)="valider()">
+    <label>E-mail <input formControlName="email" type="email"></label>
+    @if (form.controls.email.touched && form.controls.email.invalid) { <small>E-mail obligatoire et valide.</small> }
+    <label>Mot de passe <input formControlName="motDePasse" type="password"></label>
+    @if (form.controls.motDePasse.touched && form.controls.motDePasse.invalid) { <small>Mot de passe obligatoire.</small> }
+    @if (echec()) { <small>Identifiants incorrects.</small> }
+    <button>Se connecter</button>
+  </form>

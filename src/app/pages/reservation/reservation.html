@@ -1,0 +1,18 @@
+@if (confirme()) {
+    <p>Réservation confirmée. <a routerLink="/mes-reservations">Mes réservations</a></p>
+  } @else if (!possible()) {
+    <p>Réservation impossible. <a routerLink="/evenements">Retour</a></p>
+  } @else {
+    <h1>Réserver</h1>
+    <form [formGroup]="form" (ngSubmit)="valider()">
+      <label>Nom complet <input formControlName="nom"></label>
+      @if (erreur('nom')) { <small>Saisissez au moins deux mots.</small> }
+      <label>Téléphone <input formControlName="telephone"></label>
+      @if (erreur('telephone')) { <small>Saisissez 8 chiffres.</small> }
+      <label>Nombre de places <input type="number" formControlName="places"></label>
+      @if (erreur('places')) { <small>De 1 à 4, sans dépasser les places restantes.</small> }
+      <label><span><input type="checkbox" formControlName="reglement"> J’accepte le règlement du club</span></label>
+      @if (erreur('reglement')) { <small>Acceptation obligatoire.</small> }
+      <button>Réserver</button>
+    </form>
+  }

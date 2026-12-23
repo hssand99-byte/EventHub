@@ -1,0 +1,9 @@
+<h1>Mes réservations</h1>
+  @for (r of reservations.miennes(); track r.id) {
+    @let e = evenements.parId(r.evenementId);
+    <div class="carte">
+      <strong>{{ e?.titre }}</strong>, {{ e?.date | date:'d MMM y, HH:mm' }}<br>
+      {{ r.nbPlaces }} place(s), réservé le {{ r.dateReservation | date:'d MMM y' }}
+      <button (click)="reservations.annuler(r)">Annuler</button>
+    </div>
+  } @empty { <p>Vous n’avez aucune réservation.</p> }

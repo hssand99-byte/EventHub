@@ -1,0 +1,17 @@
+<h1>Événements</h1>
+  <p>Favoris : {{ favoris().length }}</p>
+  <input [ngModel]="texte()" (ngModelChange)="texte.set($event)" placeholder="Titre ou club">
+  <select [ngModel]="categorie()" (ngModelChange)="categorie.set($event)">
+    <option value="toutes">Toutes</option><option value="atelier">Atelier</option>
+    <option value="conference">Conférence</option><option value="competition">Compétition</option>
+    <option value="sortie">Sortie</option>
+  </select>
+  <select [ngModel]="tri()" (ngModelChange)="tri.set($event)">
+    <option value="asc">Date croissante</option><option value="desc">Date décroissante</option>
+    <option value="places">Places restantes</option>
+  </select>
+  <div class="grille">
+    @for (e of evenements.liste() | filtreEvenements:texte():categorie() | triEvenements:tri(); track e.id) {
+      <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" />
+    } @empty { <p>Aucun événement ne correspond à votre recherche</p> }
+  </div>

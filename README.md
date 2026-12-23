@@ -1,59 +1,134 @@
-# Eventhub
+# EventHub 🎟️
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+## Présentation du projet
 
-## Development server
+EventHub est une application web monopage (SPA) développée avec Angular 22.
 
-To start a local development server, run:
+Elle permet aux étudiants de consulter les événements organisés par les clubs, de réserver des places et de gérer leurs réservations.
+
+Les organisateurs peuvent également publier de nouveaux événements.
+
+## Technologies utilisées
+
+- Angular 22
+- TypeScript
+- HTML5
+- CSS3
+- Angular Router
+- Reactive Forms
+- Signals
+- LocalStorage
+
+## Installation et lancement
+
+### Prérequis
+
+- Node.js
+- npm
+- Angular CLI 22
+
+### Installation des dépendances
+
+```bash
+npm install
+```
+
+### Lancer le serveur de développement
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Ouvrir ensuite le navigateur à l'adresse :
 
-## Code scaffolding
+http://localhost:4200/
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Compilation du projet
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Comptes de démonstration
 
-## Running unit tests
+| Email | Mot de passe | Rôle |
+|---|---|---|
+| etudiant@iset.tn | etudiant123 | Étudiant |
+| club@iset.tn | club123 | Organisateur |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+L'authentification est simulée côté client.
 
-```bash
-ng test
-```
+## Fonctionnalités réalisées
 
-## Running end-to-end tests
+### EF-01 — Structure générale
+- En-tête avec navigation.
+- Zone centrale avec Router Outlet.
+- Pied de page chargé avec @defer.
 
-For end-to-end (e2e) testing, run:
+### EF-02 — Liste des événements
+- Affichage des événements sous forme de cartes.
+- Gestion des favoris.
+- Affichage des catégories et des événements terminés.
 
-```bash
-ng e2e
-```
+### EF-03 — Recherche, filtres et tri
+- Recherche par titre et club.
+- Filtrage par catégorie.
+- Tri des événements.
+- Pipes personnalisés.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### EF-04 — Détail d'un événement
+- Affichage des informations de l'événement.
+- Affichage des places disponibles.
+- Accès à la réservation.
 
-## Additional Resources
+### EF-05 — Connexion et protection des routes
+- Formulaire de connexion.
+- Gestion des rôles.
+- Guards pour protéger les pages.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### EF-06 — Réservation
+- Formulaire réactif.
+- Validation des champs.
+- Mise à jour des places réservées.
+
+### EF-07 — Mes réservations
+- Affichage des réservations de l'utilisateur.
+- Annulation d'une réservation.
+- Mise à jour des places disponibles.
+
+### EF-08 — Création d'un événement
+- Formulaire réactif pour les organisateurs.
+- Validation des données.
+- Publication d'un nouvel événement.
+
+### EF-09 — Page introuvable
+- Gestion des routes inconnues avec une page 404.
+
+## Bonus — EF-10
+
+- Persistance des données avec LocalStorage.
+- Événements recommandés avec @defer.
+- Interface responsive.
+
+## Architecture
+
+Le projet est organisé en plusieurs dossiers :
+
+- `modeles/` : interfaces et types.
+- `donnees/` : données initiales.
+- `services/` : logique métier et gestion des données.
+- `guards/` : protection des routes.
+- `validateurs/` : validateurs personnalisés.
+- `pipes/` : filtres, tri et état des places.
+- `composants/` : composants réutilisables.
+- `pages/` : pages de l'application.
+
+## Difficultés rencontrées
+
+À compléter selon les difficultés réellement rencontrées pendant le développement.
+
+## Auteur
+
+Mini-projet réalisé dans le cadre du module Framework côté client — 2ème année DSI.
+
+Année universitaire : 2026–2027.

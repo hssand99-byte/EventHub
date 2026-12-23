@@ -1,0 +1,18 @@
+<h1>Nouvel événement</h1>
+  <form [formGroup]="form" (ngSubmit)="publier()">
+    <label>Titre (5 à 60 caractères) <input formControlName="titre"></label>
+    <label>Description (20 caractères minimum) <textarea formControlName="description"></textarea></label>
+    <label>Catégorie <select formControlName="categorie">
+      <option value="atelier">Atelier</option><option value="conference">Conférence</option>
+      <option value="competition">Compétition</option><option value="sortie">Sortie</option>
+    </select></label>
+    <label>Club <input formControlName="club"></label>
+    <label>Lieu <input formControlName="lieu"></label>
+    <label>Date et heure (future) <input type="datetime-local" formControlName="date"></label>
+    <label>Capacité (entier, minimum 5) <input type="number" formControlName="capacite"></label>
+    <label><span><input type="checkbox" formControlName="gratuit"> Gratuit</span></label>
+    @for (c of champs; track c) {
+      @if (form.get(c)!.touched && form.get(c)!.invalid) { <small>Champ « {{ c }} » invalide.</small> }
+    }
+    <span (click)="form.markAllAsTouched()"><button [disabled]="form.invalid">Publier</button></span>
+  </form>

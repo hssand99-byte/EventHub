@@ -1,0 +1,4 @@
+<h2>Événements recommandés</h2>
+  @for (e of liste(); track e.id) {
+    <p><a [routerLink]="['/evenements', e.id]">{{ e.titre }}</a></p>
+  } @empty { <p>Aucune recommandation.</p> }

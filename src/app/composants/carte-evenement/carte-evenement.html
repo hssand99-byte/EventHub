@@ -1,0 +1,9 @@
+@let e = evenement();
+  <article class="carte" [class.passe]="passe()" [routerLink]="['/evenements', e.id]">
+    <app-badge-categorie [categorie]="e.categorie" />
+    <h3><a [routerLink]="['/evenements', e.id]">{{ e.titre }}</a></h3>
+    <p>{{ e.club }}<br>{{ e.date | date:'EEE d MMM y, HH:mm' }}<br>{{ e.lieu }}</p>
+    <p>{{ e.gratuit ? 'Gratuit' : 'Payant' }}, {{ e.capacite - e.placesReservees | etatPlaces }}</p>
+    @if (passe()) { <strong>Terminé</strong> }
+    <button (click)="$event.stopPropagation(); favori.emit(e.id)">Ajouter aux favoris</button>
+  </article>
